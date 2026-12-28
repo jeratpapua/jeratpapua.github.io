@@ -54,8 +54,11 @@ The text, in Markdown. Start headings with `##`.
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages
-(`.github/workflows/static.yml`).
+Work on `main`. Every push to it starts `.github/workflows/static.yml`, which builds the
+site and sends the result to the branch `gh-pages`. GitHub Pages publishes that branch.
+
+Do not edit `gh-pages` by hand: every deployment replaces it. In the settings of the
+repository, Pages must stay on "Deploy from a branch", `gh-pages`, `/ (root)`.
 
 ## Documentation
 

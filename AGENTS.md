@@ -5,8 +5,8 @@ is in [README.md](README.md).
 
 ## Everything here is public
 
-- The repository is public, and every push to `main` builds and publishes the site. Push
-  only when asked to.
+- The repository is public, and every push to `main` builds the site and publishes it
+  through the branch `gh-pages`. Push only when asked to, and never edit `gh-pages`.
 - Never add secrets, internal addresses, or data about staff or communities.
 
 ## Page
