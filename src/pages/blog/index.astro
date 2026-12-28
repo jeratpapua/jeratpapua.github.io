@@ -1,0 +1,20 @@
+---
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data/posts';
+import Layout from '../../layouts/Layout.astro';
+
+const description = 'Notes from JERAT Papua on open source, technology and Indigenous communities.';
+const posts = await getPosts();
+---
+
+<Layout title="Blog — JERAT Papua" description={description}>
+  <Header />
+  <main class="mx-auto w-full max-w-5xl px-4 py-12 md:py-16">
+    <h1 class="text-4xl font-medium tracking-tight">Blog</h1>
+    <p class="mt-4 mb-4 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-600">{description}</p>
+    <PostList posts={posts} heading="h2" />
+  </main>
+  <Footer />
+</Layout>

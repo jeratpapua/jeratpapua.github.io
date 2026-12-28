@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/* The Site look of DESIGN.md. Its emerald and greys are Tailwind's emerald and neutral. */
+@theme inline {
+  --font-sans: var(--font-onest);
+}
+
+@layer base {
+  /* The colour is on the link itself, so that it does not fade in on focus */
+  a {
+    outline-color: var(--color-emerald-700);
+  }
+  .on-green a {
+    outline-color: var(--color-lime-300);
+  }
+  a:focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 3px;
+  }
+}
+
+/* The brush edge of jeratpapua.org, only above the footer. Never narrower than drawn,
+   so that the grain is not squeezed. In a layer, so that a utility can set the colour. */
+@layer components {
+  .brush-edge {
+    pointer-events: none;
+    height: 4rem;
+    margin-bottom: -1px;
+    mask: url('../assets/brush-1.webp') center bottom / max(100%, 73rem) 100% no-repeat;
+  }
+  /* The text of a blog post, written in Markdown */
+  .article {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-neutral-700);
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1.25em;
+    }
+    h2,
+    h3 {
+      margin-top: 2em;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-neutral-900);
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: 1.5rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+    }
+    :is(h2, h3) + * {
+      margin-top: 0.75em;
+    }
+    strong {
+      font-weight: 600;
+      color: var(--color-neutral-900);
+    }
+    a {
+      color: var(--color-emerald-700);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    a:hover {
+      color: var(--color-emerald-800);
+    }
+    ul,
+    ol {
+      padding-left: 1.5em;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li + li {
+      margin-top: 0.5em;
+    }
+    blockquote {
+      padding-inline: 1.5em;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--color-neutral-900);
+    }
+    img {
+      border-radius: 0.75rem;
+    }
+    pre {
+      overflow-x: auto;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    :not(pre) > code {
+      font-size: 0.9em;
+      color: var(--color-neutral-900);
+    }
+  }
+}

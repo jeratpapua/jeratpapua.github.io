@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../data/posts';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  /** Level of the titles: h2 below a page title, h3 below a section title */
+  heading?: 'h2' | 'h3';
+}
+
+const { posts, heading: Heading = 'h3' } = Astro.props;
+---
+
+<ul class="divide-y divide-neutral-200 border-b border-neutral-200">
+  {
+    posts.map(({ id, data }) => (
+      <li>
+        <a href={`/blog/${id}/`} class="group block py-6">
+          <p class="text-sm text-neutral-500">
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+            {data.draft && ' · Draft'}
+          </p>
+          <Heading class="mt-1.5 text-xl leading-snug font-semibold text-balance transition-colors duration-200 group-hover:text-emerald-700">
+            {data.title}
+          </Heading>
+          <p class="mt-2 max-w-2xl leading-relaxed text-pretty text-neutral-600">{data.description}</p>
+        </a>
+      </li>
+    ))
+  }
+</ul>

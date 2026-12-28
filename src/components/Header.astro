@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-horizontal.png';
+import { site } from '../data/site';
+import GithubIcon from '../icons/github.svg';
+---
+
+<header class="border-b border-neutral-200">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="shrink-0">
+      <Image src={logo} alt={site.name} height={44} densities={[1, 2]} loading="eager" class="h-11 w-auto" />
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-5 sm:gap-8">
+      <a
+        href="/blog/"
+        class="inline-flex h-11 items-center font-medium text-neutral-700 transition-colors duration-200 hover:text-emerald-700"
+      >
+        Blog
+      </a>
+      <a
+        href={site.github}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex h-11 items-center gap-2 font-medium text-neutral-700 transition-colors duration-200 hover:text-emerald-700"
+      >
+        <GithubIcon class="size-4 max-[22rem]:hidden" aria-hidden="true" />
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
