@@ -6,10 +6,11 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<div class="relative h-px bg-emerald-600" aria-hidden="true">
-  <div class="absolute top-0 left-0 h-1 w-16 bg-emerald-600"></div>
+<h2 class="text-3xl font-bold tracking-tight text-balance">{title}</h2>
+{/* The line of jeratpapua.org: thin, starting with a short thick piece */}
+<div class="relative mt-4 h-0.5 bg-emerald-600" aria-hidden="true">
+  <div class="absolute bottom-0 left-0 h-1.5 w-40 bg-emerald-600"></div>
 </div>
-<h2 class="mt-8 text-3xl font-bold tracking-tight text-balance">{title}</h2>
-<p class="mt-4 max-w-2xl leading-relaxed text-pretty text-neutral-600">
+<p class="mt-8 max-w-2xl leading-relaxed text-pretty text-neutral-600">
   <slot />
 </p>

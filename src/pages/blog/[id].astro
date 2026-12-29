@@ -22,7 +22,7 @@ const { Content } = await render(post);
     <article class="mx-auto max-w-2xl">
       <h1 class="text-3xl leading-[1.2] font-medium tracking-tight text-balance md:text-4xl md:leading-[1.2]">{title}</h1>
       <p class="mt-4 text-sm text-neutral-500">
-        {author} · <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        By <span class="font-medium text-neutral-700">{author}</span> · <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
       </p>
       <div class="article mt-10">
         <Content />

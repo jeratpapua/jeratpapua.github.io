@@ -2,6 +2,7 @@
 title: Open source for the Indigenous peoples of Papua
 description: Why we think the tools used for the work of Indigenous communities should be open, and why open code does not mean open data.
 date: 2026-12-29
+author: Theis
 draft: false
 ---
 
