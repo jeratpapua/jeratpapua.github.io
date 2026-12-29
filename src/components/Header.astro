@@ -3,29 +3,43 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-horizontal.png';
 import { site } from '../data/site';
 import GithubIcon from '../icons/github.svg';
+
+const { pathname } = Astro.url;
+const links = [
+  { label: 'Home', href: '/', active: pathname === '/', class: 'hidden sm:inline-flex' },
+  { label: 'Blog', href: '/blog/', active: pathname.startsWith('/blog'), class: 'inline-flex' },
+];
 ---
 
-<header class="border-b border-neutral-200">
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-    <a href="/" class="shrink-0">
-      <Image src={logo} alt={site.name} height={44} densities={[1, 2]} loading="eager" class="h-11 w-auto" />
+<header class="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pt-4 md:pt-6">
+  <a href="/" class="shrink-0">
+    <Image src={logo} alt={site.name} height={52} densities={[1, 2]} loading="eager" class="h-11 w-auto md:h-13" />
+  </a>
+  <nav aria-label="Main" class="flex items-center gap-4 sm:gap-8">
+    {
+      links.map(({ label, href, active, class: className }) => (
+        <a
+          href={href}
+          aria-current={active ? 'page' : undefined}
+          class:list={[
+            'h-11 items-center font-medium decoration-2 underline-offset-8 transition-colors duration-200 hover:text-emerald-700',
+            active ? 'text-emerald-700 underline' : 'text-neutral-700',
+            className,
+          ]}
+        >
+          {label}
+        </a>
+      ))
+    }
+    <a
+      href={site.github}
+      target="_blank"
+      rel="noopener"
+      aria-label="GitHub"
+      class="inline-flex size-11 items-center justify-center gap-2 rounded-full border border-emerald-700 font-semibold text-emerald-700 transition-colors duration-200 hover:bg-emerald-700 hover:text-white sm:w-auto sm:px-5"
+    >
+      <GithubIcon class="size-5 sm:size-4" aria-hidden="true" />
+      <span class="hidden sm:inline">GitHub</span>
     </a>
-    <nav aria-label="Main" class="flex items-center gap-5 sm:gap-8">
-      <a
-        href="/blog/"
-        class="inline-flex h-11 items-center font-medium text-neutral-700 transition-colors duration-200 hover:text-emerald-700"
-      >
-        Blog
-      </a>
-      <a
-        href={site.github}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex h-11 items-center gap-2 font-medium text-neutral-700 transition-colors duration-200 hover:text-emerald-700"
-      >
-        <GithubIcon class="size-4 max-[22rem]:hidden" aria-hidden="true" />
-        GitHub
-      </a>
-    </nav>
-  </div>
+  </nav>
 </header>
