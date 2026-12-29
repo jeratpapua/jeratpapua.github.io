@@ -1,7 +1,7 @@
 # Working on jeratpapua.github.io
 
-Conventions for anyone changing this page, human or AI. What it is and how to preview it
-is in [README.md](README.md).
+Conventions for anyone changing this page, human or AI. What it is, is in
+[README.md](README.md); how to run and publish it, in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Everything here is public
 
@@ -13,7 +13,7 @@ is in [README.md](README.md).
 
 - An Astro site with Tailwind CSS and pnpm, set up like the `links` repository. The home
   page is `src/pages/index.astro`; the reasons and site details are in `src/data/`.
-- Blog posts are Markdown files in `src/content/blog/`; see the README. The home page shows
+- Blog posts are Markdown files in `src/content/blog/`; see DEVELOPMENT.md. The home page shows
   the latest three. Do not change the file name of a published post: it is the address.
 - Files in `public/` keep their address, such as `/assets/images/preview.png`. Images and
   ornaments used by the page itself are in `src/assets/`.

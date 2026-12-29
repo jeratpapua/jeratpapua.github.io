@@ -2,6 +2,7 @@
 title: Open source for the Indigenous peoples of Papua
 description: Why we think the tools used for the work of Indigenous communities should be open, and why open code does not mean open data.
 date: 2026-12-29
+draft: false
 ---
 
 More and more of the work around Indigenous rights passes through software. Maps, meeting notes, membership lists and reports are written, stored and shared with digital tools. Whoever makes those tools decides a great deal: what can be recorded, who can see it, and what happens when the tool is no longer maintained.
